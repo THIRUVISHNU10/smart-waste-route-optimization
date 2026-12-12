@@ -39,8 +39,8 @@ export function renderPriority(container) {
       <div class="card">
         <div class="card-title" style="margin-bottom:8px;"><i data-lucide="settings-2" style="width:17px;height:17px;color:var(--primary);"></i> Queue Operations</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;gap:8px;">
-            <select id="pq-add-select" class="select" style="flex:1;">
+          <div style="display:flex;gap:8px;min-width:0;">
+            <select id="pq-add-select" class="select" style="flex:1;min-width:0;text-overflow:ellipsis;">
               ${
                 availableToAdd.length === 0
                   ? '<option value="">All bins already in queue</option>'
@@ -49,7 +49,7 @@ export function renderPriority(container) {
                       .join('')
               }
             </select>
-            <button id="pq-add-btn" class="btn btn-secondary btn-sm" ${availableToAdd.length === 0 ? 'disabled' : ''}>Enqueue</button>
+            <button id="pq-add-btn" class="btn btn-secondary btn-sm" style="flex-shrink:0;" ${availableToAdd.length === 0 ? 'disabled' : ''}>Enqueue</button>
           </div>
           <div style="display:flex;gap:8px;">
             <button id="pq-dequeue-btn" class="btn btn-primary btn-sm" style="flex:1;" ${pq.isEmpty() ? 'disabled' : ''}>

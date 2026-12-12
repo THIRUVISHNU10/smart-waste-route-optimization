@@ -74,7 +74,22 @@ async function bootstrap() {
   initModalEvents();
   try {
     await refreshState();
+    const params = new URLSearchParams(window.location.search);
+    const pageParam = params.get('page');
+    if (pageParam) {
+      store.currentPage = pageParam;
+    }
     renderCurrentPage();
+    if (params.get('autorun') === '1') {
+      if (store.currentPage === 'routes') {
+        document.getElementById('calc-route-btn')?.click();
+      } else if (store.currentPage === 'dsa') {
+        const stepBtn = document.getElementById('dj-step');
+        if (stepBtn) {
+          for (let i = 0; i < 40; i++) stepBtn.click();
+        }
+      }
+    }
   } catch (err) {
     console.error('Failed to initialize application:', err);
     showToast('Failed to connect to backend server.', 'error');
