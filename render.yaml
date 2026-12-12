@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-waste-route-optimization
+    runtime: node
+    plan: free
+    buildCommand: "echo 'No build step required'"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
