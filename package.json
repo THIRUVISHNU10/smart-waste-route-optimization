@@ -1,0 +1,19 @@
+{
+  "name": "smart-waste-route-optimization",
+  "version": "1.0.0",
+  "description": "Smart Waste Collection Route Optimization System — College Data Structures & Algorithms Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "data-structures",
+    "dijkstra",
+    "priority-queue",
+    "min-heap",
+    "graph",
+    "smart-city",
+    "leaflet"
+  ],
+  "license": "MIT"
+}
